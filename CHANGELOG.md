@@ -3,6 +3,9 @@
 All notable changes to this project will be documented in this file.
 
 ## Unreleased
+- /
+
+## [3.15.1] - 2026-12-05
 
 - fixed the dev pattern generator crashing dedicated servers when used on a block
 - fixed command outputs running in the overworld at the world spawn instead of in the altar's dimension at the altar ([#46](https://github.com/AlmostReliable/summoningrituals/issues/46))
@@ -220,6 +223,7 @@ This version is highly experimental and should not be used in production. This a
 is still in the works until the final release because many things are subject to change.
 
 <!-- Versions -->
+[3.15.1]: https://github.com/AlmostReliable/summoningrituals/releases/tag/v26.1.2-neoforge-3.15.1
 [3.15.0]: https://github.com/AlmostReliable/summoningrituals/releases/tag/v26.1.2-neoforge-3.15.0
 [3.14.2]: https://github.com/AlmostReliable/summoningrituals/releases/tag/v1.21.1-neoforge-3.14.2
 [3.14.1]: https://github.com/AlmostReliable/summoningrituals/releases/tag/v1.21.1-neoforge-3.14.1
