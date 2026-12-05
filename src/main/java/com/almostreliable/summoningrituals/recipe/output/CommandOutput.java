@@ -4,6 +4,7 @@ import com.almostreliable.summoningrituals.SummoningRituals;
 import com.almostreliable.summoningrituals.core.Config;
 import com.almostreliable.summoningrituals.core.Constants;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -11,6 +12,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -47,17 +49,21 @@ public record CommandOutput(List<String> commands, List<Component> tooltip, bool
         this(List.of(command), List.of(), true);
     }
 
-    public void invoke(ServerLevel level, @Nullable ServerPlayer player) {
-        var commandSourceStack = level.getServer().createCommandSourceStack();
+    public void invoke(ServerLevel level, BlockPos origin, @Nullable ServerPlayer player) {
+        var server = level.getServer();
+        var pos = Vec3.atCenterOf(origin);
+        var commandSourceStack = server.createCommandSourceStack().withLevel(level).withPosition(pos);
+
         if (requiresPlayer) {
             if (player == null) return;
             commandSourceStack = commandSourceStack.withEntity(player);
         }
+
         for (var command : commands) {
             if (Config.COMMON.announceCommand.get()) {
                 SummoningRituals.LOGGER.info("Executing ritual output command: {}", command);
             }
-            level.getServer().getCommands().performPrefixedCommand(commandSourceStack, command);
+            server.getCommands().performPrefixedCommand(commandSourceStack, command);
         }
     }
 

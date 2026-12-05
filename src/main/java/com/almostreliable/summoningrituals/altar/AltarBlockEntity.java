@@ -105,7 +105,7 @@ public class AltarBlockEntity extends BlockEntity implements TickableBlockEntity
         if (recipeProgress >= recipeTime) {
             var recipe = currentRecipeInfo.getRecipe();
             if (inventory.consumeRecipeInputs(recipe)) {
-                recipe.invokeCommands(level, invokingPlayer);
+                recipe.invokeCommands(level, worldPosition, invokingPlayer);
                 var itemOutputs = recipe.spawnOutputs(level, worldPosition, RecipeOutputs::itemOutputs);
                 var entityOutputs = recipe.spawnOutputs(level, worldPosition, RecipeOutputs::entityOutputs);
                 var recipeInfo = RecipeInfo.outputInfo(currentRecipeInfo, itemOutputs, entityOutputs);

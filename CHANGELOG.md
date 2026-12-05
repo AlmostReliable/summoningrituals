@@ -3,7 +3,9 @@
 All notable changes to this project will be documented in this file.
 
 ## Unreleased
+
 - fixed the dev pattern generator crashing dedicated servers when used on a block
+- fixed command outputs running in the overworld at the world spawn instead of in the altar's dimension at the altar ([#46](https://github.com/AlmostReliable/summoningrituals/issues/46))
 
 ## [3.14.3] - 2026-11-16
 
