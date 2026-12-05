@@ -125,10 +125,10 @@ public record AltarRecipe(
         return ImmutableList.copyOf(result);
     }
 
-    public void invokeCommands(ServerLevel level, @Nullable ServerPlayer player) {
+    public void invokeCommands(ServerLevel level, BlockPos origin, @Nullable ServerPlayer player) {
         var commandOutput = outputs.commandOutput();
         if (commandOutput.isEmpty()) return;
-        commandOutput.get().invoke(level, player);
+        commandOutput.get().invoke(level, origin, player);
     }
 
     //<editor-fold defaultstate="collapsed" desc="Default recipe stuff">
